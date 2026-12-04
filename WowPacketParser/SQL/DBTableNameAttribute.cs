@@ -16,21 +16,32 @@ namespace WowPacketParser.SQL
         /// </summary>
         public readonly string Name;
 
-        private readonly TargetedDatabase? _addedInVersion;
+        private readonly TargetedDbExpansion? _addedInVersion;
 
-        private readonly TargetedDatabase? _removedInVersion;
+        private readonly TargetedDbExpansion? _removedInVersion;
+
+        /// <summary>
+        /// Database type
+        /// </summary>
+        public TargetedDbType DbType = TargetedDbType.WPP | TargetedDbType.TRINITY | TargetedDbType.VMANGOS | TargetedDbType.CMANGOS;
 
         /// <summary>
         /// </summary>
         /// <param name="name">table name</param>
-        public DBTableNameAttribute(string name, TargetedDatabase addedInVersion = TargetedDatabase.Zero, TargetedDatabase removedInVersion = TargetedDatabase.Zero)
+        public DBTableNameAttribute(string name, TargetedDbExpansion addedInVersion = TargetedDbExpansion.Zero, TargetedDbExpansion removedInVersion = TargetedDbExpansion.Zero, TargetedDbType dbType = (TargetedDbType.WPP | TargetedDbType.TRINITY | TargetedDbType.VMANGOS | TargetedDbType.CMANGOS))
         {
             Name = name;
+            DbType = dbType;
+        }
+
+        public bool IsNameAppropriateForDatabaseType()
+        {
+            return ((Settings.TargetedDbType & DbType) != 0);
         }
 
         public bool IsVisible()
         {
-            TargetedDatabase target = Settings.TargetedDatabase;
+            TargetedDbExpansion target = Settings.TargetedDbExpansion;
 
             if (_addedInVersion.HasValue && !_removedInVersion.HasValue)
                 return target >= _addedInVersion.Value;

@@ -144,8 +144,12 @@ namespace WowPacketParser.SQL
                 .Cast<DBTableNameAttribute>()
                 .Where(attr => attr.IsVisible())
                 .ToArray();
-            if (tableAttrs.Length > 0)
-                return AddBackQuotes(tableAttrs[0].Name);
+
+            foreach (var tableName in tableAttrs)
+            {
+                if (tableName.IsNameAppropriateForDatabaseType())
+                    return AddBackQuotes(tableName.Name);
+            }
 
             //convert CamelCase name to camel_case
             var name = typeof(T).Name;
