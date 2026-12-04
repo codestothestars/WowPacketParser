@@ -710,21 +710,30 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleQuestUpdateComplete(Packet packet)
         {
             var questComplete = packet.Holder.QuestComplete = new();
-            questComplete.QuestId = (uint)packet.ReadInt32<QuestId>("QuestID");
+            QuestCompleteTime questCompleteTime = new QuestCompleteTime();
+            questComplete.QuestId = questCompleteTime.QuestId = (uint)packet.ReadInt32<QuestId>("QuestID");
+            questCompleteTime.UnixTimeMs = (ulong)Utilities.GetUnixTimeMsFromDateTime(packet.Time);
+            Storage.QuestCompleteTimes.Add(questCompleteTime);
         }
         
         [Parser(Opcode.SMSG_QUEST_UPDATE_FAILED)]
         public static void HandleQuestUpdateFailed(Packet packet)
         {
             var questFailed = packet.Holder.QuestFailed = new();
-            questFailed.QuestId = (uint)packet.ReadInt32<QuestId>("QuestID");
+            QuestFailTime questFail = new QuestFailTime();
+            questFailed.QuestId = questFail.QuestId = (uint)packet.ReadInt32<QuestId>("QuestID");
+            questFail.UnixTimeMs = (ulong)Utilities.GetUnixTimeMsFromDateTime(packet.Time);
+            Storage.QuestFailTimes.Add(questFail);
         }
         
         [Parser(Opcode.SMSG_QUEST_UPDATE_FAILED_TIMER)]
         public static void HandleQuestUpdateFailedTimer(Packet packet)
         {
             var questFailed = packet.Holder.QuestFailed = new();
-            questFailed.QuestId = (uint)packet.ReadInt32<QuestId>("QuestID");
+            QuestFailTime questFail = new QuestFailTime();
+            questFailed.QuestId = questFail.QuestId = (uint)packet.ReadInt32<QuestId>("QuestID");
+            questFail.UnixTimeMs = (ulong)Utilities.GetUnixTimeMsFromDateTime(packet.Time);
+            Storage.QuestFailTimes.Add(questFail);
             questFailed.TimerFail = true;
         }
 
