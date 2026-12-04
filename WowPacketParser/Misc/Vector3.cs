@@ -81,7 +81,7 @@ namespace WowPacketParser.Misc
         public static implicit operator WowPacketParser.Proto.Vec3(Vector3 vector) =>
             new() {X = vector.X, Y = vector.Y, Z = vector.Z};
 
-        public static implicit operator Vector3(WowPacketParser.Proto.Vec3 vector) =>
+        public static explicit operator Vector3(WowPacketParser.Proto.Vec3 vector) =>
             new() {X = vector.X, Y = vector.Y, Z = vector.Z};
     }
 }
