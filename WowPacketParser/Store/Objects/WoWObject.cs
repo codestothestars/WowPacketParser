@@ -56,7 +56,7 @@ namespace WowPacketParser.Store.Objects
 
         public bool WasOriginallyOnTransport()
         {
-            return OriginalMovement.TransportGuid != null && OriginalMovement.TransportGuid != WowGuid.Empty;
+            return OriginalMovement.TransportGuid != null && OriginalMovement.TransportGuid != WowGuid64.Empty;
         }
 
         public int GetDefaultSpawnTime(uint difficultyID)
