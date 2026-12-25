@@ -85,12 +85,15 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadByte("Cast Count");
             WowGuid guid = packet.ReadGuid("GUID");
 
-            ItemClientUse newGossip = new ItemClientUse
+            if (Storage.Objects.ContainsKey(guid))
             {
-                Entry = (uint)Storage.Objects[guid].Item1.ObjectData.EntryID,
-                UnixTime = (uint)Utilities.GetUnixTimeFromDateTime(packet.Time),
-            };
-            Storage.ItemClientUseTimes.Add(newGossip, packet.TimeSpan);
+                ItemClientUse newItemuse = new ItemClientUse
+                {
+                    Entry = (uint)Storage.Objects[guid].Item1.ObjectData.EntryID,
+                    UnixTime = (uint)Utilities.GetUnixTimeFromDateTime(packet.Time),
+                };
+                Storage.ItemClientUseTimes.Add(newItemuse, packet.TimeSpan);
+            }
             useItem.CastItem = guid;
 
             SpellHandler.ReadSpellCastTargets(packet);
@@ -106,12 +109,15 @@ namespace WowPacketParser.Parsing.Parsers
             useItem.SpellId = packet.ReadUInt32<SpellId>("Spell ID");
 
             WowGuid guid = packet.ReadGuid("GUID");
-            ItemClientUse newGossip = new ItemClientUse
+            if (Storage.Objects.ContainsKey(guid))
             {
-                Entry = (uint)Storage.Objects[guid].Item1.ObjectData.EntryID,
-                UnixTime = (uint)Utilities.GetUnixTimeFromDateTime(packet.Time),
-            };
-            Storage.ItemClientUseTimes.Add(newGossip, packet.TimeSpan);
+                ItemClientUse newItemuse = new ItemClientUse
+                {
+                    Entry = (uint)Storage.Objects[guid].Item1.ObjectData.EntryID,
+                    UnixTime = (uint)Utilities.GetUnixTimeFromDateTime(packet.Time),
+                };
+                Storage.ItemClientUseTimes.Add(newItemuse, packet.TimeSpan);
+            }
 
             useItem.CastItem = guid;
             packet.ReadUInt32("Glyph Index");
