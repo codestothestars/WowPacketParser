@@ -141,6 +141,7 @@
         spell_areatrigger,
         spell_areatrigger_vertices,
         spell_target_position,
+        spell_unique_caster,
         trainer,
         vehicle_template_accessory,
 
