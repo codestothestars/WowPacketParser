@@ -16,26 +16,38 @@ namespace WowPacketParser.SQL
         /// </summary>
         public readonly string Name;
 
-        private readonly TargetedDatabase? _addedInVersion;
+        private readonly TargetedDbExpansion? _addedInVersion;
 
-        private readonly TargetedDatabase? _removedInVersion;
+        private readonly TargetedDbExpansion? _removedInVersion;
+
+        /// <summary>
+        /// Database type
+        /// </summary>
+        public TargetedDbType DbType = TargetedDbType.WPP | TargetedDbType.TRINITY | TargetedDbType.VMANGOS | TargetedDbType.CMANGOS;
 
         /// <summary>
         /// </summary>
         /// <param name="name">table name</param>
-        public DBTableNameAttribute(string name)
+        public DBTableNameAttribute(string name, TargetedDbType dbType = (TargetedDbType.WPP | TargetedDbType.TRINITY | TargetedDbType.VMANGOS | TargetedDbType.CMANGOS))
         {
             Name = name;
+            DbType = dbType;
+        }
+
+        public bool IsNameAppropriateForDatabaseType()
+        {
+            return ((Settings.TargetedDbType & DbType) != 0);
         }
 
         /// <summary>
         /// </summary>
         /// <param name="name">table name</param>
         /// <param name="addedInVersion">initial version</param>
-        public DBTableNameAttribute(string name, TargetedDatabase addedInVersion)
+        public DBTableNameAttribute(string name, TargetedDbExpansion addedInVersion, TargetedDbType dbType = (TargetedDbType.WPP | TargetedDbType.TRINITY | TargetedDbType.VMANGOS | TargetedDbType.CMANGOS))
             : this(name)
         {
             _addedInVersion = addedInVersion;
+            DbType = dbType;
         }
 
         /// <summary>
@@ -43,15 +55,16 @@ namespace WowPacketParser.SQL
         /// <param name="name">table name</param>
         /// <param name="addedInVersion">initial version</param>
         /// <param name="removedInVersion">final version</param>
-        public DBTableNameAttribute(string name, TargetedDatabase addedInVersion, TargetedDatabase removedInVersion)
+        public DBTableNameAttribute(string name, TargetedDbExpansion addedInVersion, TargetedDbExpansion removedInVersion, TargetedDbType dbType = (TargetedDbType.WPP | TargetedDbType.TRINITY | TargetedDbType.VMANGOS | TargetedDbType.CMANGOS))
             : this(name, addedInVersion)
         {
             _removedInVersion = removedInVersion;
+            DbType = dbType;
         }
 
         public bool IsVisible()
         {
-            TargetedDatabase target = Settings.TargetedDatabase;
+            TargetedDbExpansion target = Settings.TargetedDbExpansion;
 
             if (_addedInVersion.HasValue)
                 if (_addedInVersion.Value < target)
