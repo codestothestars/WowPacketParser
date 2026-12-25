@@ -1,6 +1,8 @@
 using WowPacketParser.Enums;
 using WowPacketParser.Misc;
 using WowPacketParser.Parsing;
+using WowPacketParser.Store;
+using WowPacketParser.Store.Objects;
 
 namespace WowPacketParserModule.V7_0_3_22248.Parsers
 {
@@ -58,7 +60,15 @@ namespace WowPacketParserModule.V7_0_3_22248.Parsers
             var useItem = packet.Holder.ClientUseItem = new();
             useItem.PackSlot = packet.ReadByte("PackSlot");
             useItem.ItemSlot = packet.ReadByte("Slot");
-            useItem.CastItem = packet.ReadPackedGuid128("CastItem");
+            WowGuid guid = packet.ReadPackedGuid128("CastItem");
+
+            ItemClientUse newGossip = new ItemClientUse
+            {
+                Entry = (uint)Storage.Objects[guid].Item1.ObjectData.EntryID,
+                UnixTime = (uint)Utilities.GetUnixTimeFromDateTime(packet.Time),
+            };
+            Storage.ItemClientUseTimes.Add(newGossip, packet.TimeSpan);
+            useItem.CastItem = guid;
 
             useItem.SpellId = SpellHandler.ReadSpellCastRequest(packet, "Cast");
         }
